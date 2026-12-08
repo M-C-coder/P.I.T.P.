@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>ПИТП | Правда и только правда</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Share+Tech+Mono&family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Главная -->
+    <div id="main-page" class="page active">
+        <div class="top-bar"><img src="images/bar.png" alt="Шапка"></div>
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>СПИСОК</h3>
+                <button id="close-sidebar" class="close-icon-btn"><img src="images/close_light.png" alt="Закрыть"></button>
+            </div>
+            <ul id="sidebar-list" class="scrollable-list"></ul>
+        </div>
+        <div class="container">
+            <div class="top-menu">
+                <button id="open-sidebar" class="menu-btn">☰ СПИСОК</button>
+                <button id="random-btn" class="menu-btn">🎲 СЛУЧАЙНЫЙ</button>
+            </div>
+            <header class="header">
+                <div class="logo-area"><img src="images/logo.png" alt="ПИП" class="img-logo"></div>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Имя, возраст, категория:раса..." autocomplete="off">
+                        <button type="button" class="search-btn"><img src="images/lupa.png" alt="Поиск"></button>
+                    </div>
+                    <div id="search-results" class="search-results hidden"></div>
+                </div>
+                <div class="subtitle-area">
+                    <div class="text-subtitle">ПРАВДА И ТОЛЬКО ПРАВДА</div>
+                </div>
+                <div class="description">
+                    <div class="text-desc">
+                        ЗДЕСЬ ВЫ НАЙДЁТЕ ИНФОРМАЦИЮ<br>
+                        О ЛЮБОМ МЕСТЕ, ЧЕЛОВЕКЕ И<br>
+                        МНОГИХ ДРУГИХ ИНТЕРЕСНЫХ ФАКТАХ!
+                    </div>
+                </div>
+            </header>
+        </div>
+        <footer class="footer">
+            <span>WEBSITE AUTHOR: PITP. DESIGNER: M.C.</span>
+            <span id="admin-trigger" style="cursor: pointer; opacity: 0.1; font-size: 20px;">.</span>
+        </footer>
+    </div>
+
+    <!-- Персонаж -->
+    <div id="character-page" class="page">
+        <div class="top-bar">
+            <img src="images/bar.png" alt="Шапка">
+            <button id="back-btn" class="back-btn"><img src="images/close_light.png" alt="Закрыть"></button>
+        </div>
+        <div class="container char-container">
+            <div class="char-layout">
+                <div class="char-image-container">
+                    <img id="char-img" src="" alt="Нет фото">
+                    <div id="char-gallery" class="char-gallery"></div>
+                    <div id="char-links" class="char-links"></div>
+                </div>
+                <div class="char-info">
+                    <h2 id="char-name">Название</h2>
+                    <div class="char-unified-text" id="char-unified-text"></div>
+                    <div id="char-main-text-container" style="display:none; margin-bottom: 20px;">
+                        <div class="char-unified-text" id="char-main-text-block" style="border-top: none; margin-top: -20px; border-radius: 0 0 8px 8px;"></div>
+                    </div>
+                    <div id="char-tags" class="char-tags"></div>
+                    <div id="char-custom-fields" class="char-custom-fields"></div>
+                </div>
+            </div>
+            <div class="char-id-footer" id="char-id-footer">PITP | Name | ID</div>
+        </div>
+        <footer class="footer">WEBSITE AUTHOR: PITP. DESIGNER: M.C.</footer>
+    </div>
+
+    <!-- Админка -->
+    <div id="admin-page" class="page">
+        <div class="top-bar">
+            <img src="images/bar.png" alt="Шапка">
+            <button id="admin-close" class="back-btn"><img src="images/close_light.png" alt="Закрыть"></button>
+        </div>
+        <div class="container admin-container">
+            <h2 style="text-align:center; font-family: 'Cinzel', serif; margin-bottom: 20px;">АДМИН-ПАНЕЛЬ</h2>
+            
+            <div id="auth-block">
+                <p>Введите пароль:</p>
+                <div style="display: flex; align-items: center; gap: 15px; margin-top: 10px;">
+                    <input type="password" id="admin-pass" placeholder="Пароль" style="max-width: 200px; margin-bottom: 0; padding: 10px; border: 2px solid #111;">
+                    <button id="login-btn" class="btn" style="margin-bottom: 0;">Войти</button>
+                </div>
+            </div>
+            
+            <div id="admin-content" class="hidden">
+                
+                <div class="floating-controls">
+                    <button id="save-char-btn" class="btn" style="background: #2a7a2a; margin: 0; font-size: 12px;">✅ Сохранить</button>
+                    <button id="reset-form-btn" class="btn" style="background: #666; margin: 0; font-size: 12px;">🧹 Очистить</button>
+                    <button id="delete-char-btn" class="btn" style="background: #d90000; display: none; margin: 0; font-size: 12px;">🗑 Удалить</button>
+                    <button id="export-btn" class="btn" style="margin: 0; font-size: 12px;">💾 Скачать</button>
+                    <button id="import-btn" class="btn" style="margin: 0; font-size: 12px;">📂 Загрузить</button>
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="admin-tab active" id="tab-btn-records">Анкеты</button>
+                    <button class="admin-tab" id="tab-btn-tags">Теги</button>
+                </div>
+
+                <div id="admin-tab-records">
+                    <div class="category-tabs">
+                        <button class="cat-tab active" data-cat="character">Персонажи</button>
+                        <button class="cat-tab" data-cat="race">Расы</button>
+                        <button class="cat-tab" data-cat="place">Места</button>
+                        <button class="cat-tab" data-cat="world">Мир</button>
+                        <button class="cat-tab" data-cat="other">Доп</button>
+                    </div>
+
+                    <div class="admin-section">
+                        <div class="form-title-header" id="form-title">ИНФОРМАЦИЯ</div>
+                        
+                        <input type="text" id="edit-id" placeholder="ID" readonly style="display:none;">
+
+                        <div id="dynamic-fields-container" class="dynamic-grid"></div>
+
+                        <label class="checkbox-wrapper" style="margin-bottom: 15px; margin-top: 15px; background: #f0f0f0; padding: 10px; border: 1px solid #ccc;">
+                            <input type="checkbox" id="edit-hidden"> Скрыть из списков (доступ по ID)
+                        </label>
+
+                        <!-- ХЕШТЕГИ -->
+                        <div style="border-top: 2px solid #ccc; margin-top: 20px; padding-top: 10px;">
+                            <div class="tags-header-row">
+                                <div style="font-size: 18px; font-weight: bold; color: #555;">хештеги</div>
+                                <button id="open-tags-modal-btn" class="btn small-btn" style="margin: 0; padding: 6px 12px; font-size: 13px; background: #4a90e2;">Выбрать из базы</button>
+                            </div>
+                            <div id="tags-container" class="tags-grid"></div>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <button id="add-tag-btn" class="add-btn">+</button>
+                            </div>
+                        </div>
+
+                        <!-- ССЫЛКИ -->
+                        <div style="border-top: 2px solid #ccc; margin-top: 20px; padding-top: 10px;">
+                            <div style="font-size: 18px; font-weight: bold; margin-bottom: 10px; color: #555;">Ссылки (название и URL)</div>
+                            <div id="links-list"></div>
+                            <button id="add-link-btn" class="add-btn">+</button>
+                        </div>
+
+                        <!-- ФОТО -->
+                        <div style="border-top: 2px solid #ccc; margin-top: 20px; padding-top: 10px;">
+                            <div style="font-size: 18px; font-weight: bold; margin-bottom: 10px; color: #555;">Фото</div>
+                            <div id="admin-gallery-strip" class="admin-gallery-strip"></div>
+                            <div style="display: flex; gap: 10px; margin-top: 10px; align-items: center;">
+                                <label class="add-btn" for="edit-gallery-file" style="margin: 0; cursor: pointer;">+</label>
+                                <input type="file" id="edit-gallery-file" accept="image/*" multiple class="hidden-file" style="display: none;">
+                                <span style="font-size: 12px; color: #666;">Перетаскивайте фото для смены порядка. Первое — главное.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="share-link-panel" id="share-link-box">
+                        <div style="font-size: 18px; font-weight: bold; color: #555; margin-bottom: 10px;">Ссылка</div>
+    <style>
+        .link-row select option { font-family: 'Share Tech Mono', monospace; }
+        .link-target-select { width: 100%; border: 2px solid #111; border-left: none; padding: 0 6px; font-family: inherit; font-size: 12px; outline: none; height: 34px; cursor: pointer; background: #fff; }
+    </style>
+                        <input type="text" id="share-link-input" readonly style="width: 100%; padding: 10px; border: 2px solid #111; margin-bottom: 10px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span>ID: <span id="display-id" style="color: #d90000; font-weight: bold;">(новый)</span></span>
+                            <button id="copy-link-btn" class="btn" style="margin:0; padding: 6px 12px; font-size: 12px;">Копировать</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-section">
+                        <h3 id="list-title">Список: Персонажи</h3>
+                        
+                        <div class="list-controls">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" id="select-all-records"> Выбрать все
+                            </label>
+                            <button id="bulk-delete-btn" class="btn small-btn" style="background: #d90000; display: none; margin: 0;">Удалить выбранные</button>
+                        </div>
+
+                        <ul id="admin-list" class="scrollable-list"></ul>
+                        <div class="action-btns">
+                            <button id="delete-all-cat-btn" class="btn" style="background: #d90000;">🗑 Удалить всех в этой категории</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="admin-tab-tags" class="hidden">
+                    <div class="admin-section">
+                        <h3>Все теги в базе</h3>
+                        <p style="font-size:14px; color:#666; margin-bottom:15px;">Нажмите на тег, чтобы удалить его из базы (у всех записей).</p>
+                        <div id="global-tags-list" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="select-tags-modal" class="modal-tags">
+        <div class="modal-tags-content">
+            <h3>Выберите тег</h3>
+            <div id="select-tags-list" class="modal-tags-list"></div>
+            <button id="close-select-tags" class="btn" style="margin-top: 15px; width: 100%;">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="image-modal" class="image-modal">
+        <span class="image-modal-close" id="modal-close">&times;</span>
+        <img id="modal-img" src="" alt="Просмотр">
+        <div style="position: absolute; bottom: 20px; color: white; font-family: 'Share Tech Mono', monospace; opacity: 0.7; font-size: 16px; text-align: center; width: 100%; pointer-events: none;">
+            Колесико мыши — приблизить. Зажми и тяни — двигать.
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
